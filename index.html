@@ -1,178 +1,299 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Simulación de Gestión de Inventarios - DISMAC</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  </head>
+  <body>
     <div class="container">
-        <header>
-            <h1>Simulación de Gestión de Inventarios</h1>
-            <h2>Modelo (Q,R) - DISMAC Multicategoría</h2>
-        </header>
+      <header>
+        <h1>Simulación de Inventarios</h1>
+        <h2>Modelo (Q,R) - DISMAC Multicategoría</h2>
+      </header>
 
-        <div class="simulation-container">
-            <!-- Sección de Parámetros -->
-            <section class="parameters">
-                <h3>Parámetros de Simulación</h3>
-                <div class="form-group">
-                    <label for="seed">Semilla:</label>
-                    <input type="number" id="seed" value="12345">
-                </div>
-                <div class="form-group">
-                    <label for="dias">Días a simular:</label>
-                    <input type="number" id="dias" value="30" min="1">
-                </div>
-                
-                <h4>Política de Inventario</h4>
-                <div class="form-group">
-                    <label for="r">Punto de reorden (R):</label>
-                    <input type="number" id="r" value="200" min="1">
-                </div>
-                <div class="form-group">
-                    <label for="q">Cantidad de pedido (Q):</label>
-                    <input type="number" id="q" value="300" min="1">
-                </div>
-                <div class="form-group">
-                    <label for="l">Tiempo de entrega (L):</label>
-                    <input type="number" id="l" value="3" min="1">
-                </div>
+      <div class="simulation-container">
+        <!-- Sección de Parámetros -->
+        <section class="parameters">
+          <h3>⚙️ Parámetros de Simulación</h3>
 
-                <h4>Demanda Diaria (uniformes)</h4>
-                <div class="form-group">
-                    <label for="dd_min">Mínimo:</label>
-                    <input type="number" id="dd_min" value="50" min="1">
-                </div>
-                <div class="form-group">
-                    <label for="dd_max">Máximo:</label>
-                    <input type="number" id="dd_max" value="150" min="1">
-                </div>
+          <div class="inventory-grid">
+            <div class="form-group">
+              <label for="seed">Semilla</label>
+              <input type="number" id="seed" value="12345" />
+            </div>
+            <div class="form-group">
+              <label for="dias">Días a simular</label>
+              <input type="number" id="dias" value="30" min="1" />
+            </div>
+          </div>
 
-                <h4>Inventario Inicial</h4>
-                <div class="inventory-grid">
-                    <div class="form-group">
-                        <label for="ia1">Electrodomésticos:</label>
-                        <input type="number" id="ia1" value="500" min="0">
-                    </div>
-                    <div class="form-group">
-                        <label for="ia2">Tecnología:</label>
-                        <input type="number" id="ia2" value="500" min="0">
-                    </div>
-                    <div class="form-group">
-                        <label for="ia3">Muebles:</label>
-                        <input type="number" id="ia3" value="500" min="0">
-                    </div>
-                    <div class="form-group">
-                        <label for="ia4">Electrodomésticos pequeños:</label>
-                        <input type="number" id="ia4" value="500" min="0">
-                    </div>
-                    <div class="form-group">
-                        <label for="ia5">Climatización:</label>
-                        <input type="number" id="ia5" value="500" min="0">
-                    </div>
-                    <div class="form-group">
-                        <label for="ia6">Accesorios:</label>
-                        <input type="number" id="ia6" value="500" min="0">
-                    </div>
-                </div>
+          <h4>Política de Inventario</h4>
+          <div class="inventory-grid">
+            <div class="form-group">
+              <label for="r">Punto de reorden (R)</label>
+              <input type="number" id="r" value="200" min="1" />
+            </div>
+            <div class="form-group">
+              <label for="q">Cantidad de pedido (Q)</label>
+              <input type="number" id="q" value="300" min="1" />
+            </div>
+            <div class="form-group">
+              <label for="l">Tiempo de entrega (L)</label>
+              <input type="number" id="l" value="3" min="1" />
+            </div>
+          </div>
 
-                <div class="button-group">
-                    <button id="btnSimular" class="btn primary">Simular</button>
-                    <button id="btnReset" class="btn secondary">Reiniciar</button>
-                    <button id="btnAplicarInventario" class="btn">Aplicar a todos</button>
-                </div>
+          <h4>Demanda Diaria (uniformes)</h4>
+          <div class="inventory-grid">
+            <div class="form-group">
+              <label for="dd_min">Demanda mínima</label>
+              <input type="number" id="dd_min" value="50" min="1" />
+            </div>
+            <div class="form-group">
+              <label for="dd_max">Demanda máxima</label>
+              <input type="number" id="dd_max" value="150" min="1" />
+            </div>
+          </div>
 
-                <div class="scenario-selector">
-                    <h4>Escenarios Predefinidos</h4>
-                    <select id="scenario">
-                        <option value="base">Base (R=200, Q=300, L=3, DD 50-150)</option>
-                        <option value="alta_demanda">Alta Demanda (DD 100-220)</option>
-                        <option value="lead_alto">Lead Time Alto (L=5)</option>
-                        <option value="stock_seguridad">Más Stock de Seguridad (R=300)</option>
-                        <option value="pedido_chico">Pedido Pequeño (Q=150)</option>
-                    </select>
-                </div>
-            </section>
+          <h4>Inventario Inicial</h4>
+          <div class="inventory-grid">
+            <div class="form-group">
+              <label for="ia1">Electrodomésticos</label>
+              <input type="number" id="ia1" value="500" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="ia2">Tecnología</label>
+              <input type="number" id="ia2" value="500" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="ia3">Muebles</label>
+              <input type="number" id="ia3" value="500" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="ia4">Electrodomésticos pequeños</label>
+              <input type="number" id="ia4" value="500" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="ia5">Climatización</label>
+              <input type="number" id="ia5" value="500" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="ia6">Accesorios</label>
+              <input type="number" id="ia6" value="500" min="0" />
+            </div>
+          </div>
 
-            <!-- Sección de Resultados -->
-            <section class="results" id="resultsSection" style="display: none;">
-                <h3>Resultados de la Simulación</h3>
-                
-                <div class="summary-cards">
-                    <div class="card">
-                        <h4>Nivel de Servicio</h4>
-                        <div id="ns" class="metric">-</div>
-                        <div class="label">% de demanda satisfecha</div>
-                    </div>
-                    <div class="card">
-                        <h4>Demanda Total</h4>
-                        <div id="td" class="metric">-</div>
-                        <div class="label">Unidades demandadas</div>
-                    </div>
-                    <div class="card">
-                        <h4>Días con Quiebre</h4>
-                        <div id="dq" class="metric">-</div>
-                        <div class="label">Días con faltante</div>
-                    </div>
-                    <div class="card">
-                        <h4>Pedidos Realizados</h4>
-                        <div id="np" class="metric">-</div>
-                        <div class="label">Total de pedidos</div>
-                    </div>
-                </div>
+          <div class="button-group">
+            <button id="btnSimular" class="btn primary">Simular</button>
+            <button id="btnReset" class="btn secondary">Reiniciar</button>
+            <button id="btnAplicarInventario" class="btn secondary">
+              Aplicar a todos
+            </button>
+          </div>
 
-                <div class="inventory-summary">
-                    <h4>Inventario Final</h4>
-                    <div class="inventory-grid" id="finalInventory">
-                        <!-- Se llenará dinámicamente -->
-                    </div>
-                </div>
+          <div class="scenario-selector">
+            <h4>Escenarios Predefinidos</h4>
+            <select id="scenario">
+              <option value="base">Base (R=200, Q=300, L=3, DD 50-150)</option>
+              <option value="alta_demanda">Alta Demanda (DD 100-220)</option>
+              <option value="lead_alto">Lead Time Alto (L=5)</option>
+              <option value="stock_seguridad">
+                Más Stock de Seguridad (R=300)
+              </option>
+              <option value="pedido_chico">Pedido Pequeño (Q=150)</option>
+            </select>
+          </div>
+        </section>
 
-                <div class="table-controls">
-                    <div class="filter">
-                        <label for="filterType">Filtrar por tipo:</label>
-                        <select id="filterType">
-                            <option value="todos">Todos los tipos</option>
-                            <option value="1">Electrodomésticos</option>
-                            <option value="2">Tecnología</option>
-                            <option value="3">Muebles</option>
-                            <option value="4">Electrodomésticos pequeños</option>
-                            <option value="5">Climatización</option>
-                            <option value="6">Accesorios</option>
-                        </select>
-                    </div>
-                    <button id="btnExport" class="btn">Exportar a CSV</button>
-                </div>
+        <!-- Sección de Resultados -->
+        <section class="results" id="resultsSection" style="display: none">
+          <h3>Resultados de la Simulación</h3>
 
-                <div class="table-container">
-                    <table id="simulationTable">
-                        <thead>
-                            <tr>
-                                <th>Día</th>
-                                <th>Tipo</th>
-                                <th>Demanda</th>
-                                <th>Inv. Inicial</th>
-                                <th>Recibido</th>
-                                <th>Atendido</th>
-                                <th>Faltante</th>
-                                <th>Inv. Final</th>
-                                <th>Pedido Pend.</th>
-                                <th>Días Rest.</th>
-                                <th>Pedidos Acum.</th>
-                                <th>Días Quiebre</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tableBody">
-                            <!-- Se llenará dinámicamente -->
-                        </tbody>
-                    </table>
+          <div class="summary-cards">
+            <div class="card">
+              <h4>Nivel de Servicio</h4>
+              <div id="ns" class="metric">-</div>
+              <div class="label">% de demanda satisfecha</div>
+            </div>
+            <div class="card">
+              <h4>Demanda Total</h4>
+              <div id="td" class="metric">-</div>
+              <div class="label">Unidades demandadas</div>
+            </div>
+            <div class="card">
+              <h4>Días con Quiebre</h4>
+              <div id="dq" class="metric">-</div>
+              <div class="label">Días con faltante</div>
+            </div>
+            <div class="card">
+              <h4>Pedidos Realizados</h4>
+              <div id="np" class="metric">-</div>
+              <div class="label">Total de pedidos</div>
+            </div>
+          </div>
+
+          <div class="inventory-summary">
+            <h4>Inventario Final</h4>
+            <div class="inventory-grid" id="finalInventory">
+              <!-- Se llenará dinámicamente -->
+            </div>
+          </div>
+
+          <div class="charts-section">
+            <h4>Análisis Visual</h4>
+
+            <div class="charts-grid">
+              <!-- Gráfica de Evolución de Inventario -->
+              <div class="chart-container">
+                <div class="chart-header">
+                  <h5>Evolución del Inventario por Categoría</h5>
+                  <p>Seguimiento diario del nivel de inventario</p>
                 </div>
-            </section>
-        </div>
+                <canvas id="inventoryChart"></canvas>
+              </div>
+
+              <!-- Gráfica de Nivel de Servicio -->
+              <div class="chart-container">
+                <div class="chart-header">
+                  <h5>Nivel de Servicio por Categoría</h5>
+                  <p>Porcentaje de demanda satisfecha</p>
+                </div>
+                <canvas id="serviceChart"></canvas>
+              </div>
+
+              <!-- Gráfica de Demanda vs Satisfecha -->
+              <div class="chart-container">
+                <div class="chart-header">
+                  <h5>Demanda Total vs Satisfecha</h5>
+                  <p>Comparación acumulada por categoría</p>
+                </div>
+                <canvas id="demandChart"></canvas>
+              </div>
+
+              <!-- Gráfica de Quiebres -->
+              <div class="chart-container">
+                <div class="chart-header">
+                  <h5>Días con Quiebre de Stock</h5>
+                  <p>Frecuencia de quiebres por categoría</p>
+                </div>
+                <canvas id="stockoutChart"></canvas>
+              </div>
+
+              <!-- Gráfica de Pedidos -->
+              <div class="chart-container">
+                <div class="chart-header">
+                  <h5>Actividad de Pedidos</h5>
+                  <p>Pedidos realizados y recepciones</p>
+                </div>
+                <canvas id="ordersChart"></canvas>
+              </div>
+
+              <!-- Gráfica de Distribución de Demanda -->
+              <div class="chart-container">
+                <div class="chart-header">
+                  <h5>Distribución de Demanda Diaria</h5>
+                  <p>Histograma de frecuencias</p>
+                </div>
+                <canvas id="demandDistChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-controls">
+            <div class="filter">
+              <label for="filterType">Filtrar por tipo:</label>
+              <select id="filterType">
+                <option value="todos">Todos los tipos</option>
+                <option value="1">Electrodomésticos</option>
+                <option value="2">Tecnología</option>
+                <option value="3">Muebles</option>
+                <option value="4">Electrodomésticos pequeños</option>
+                <option value="5">Climatización</option>
+                <option value="6">Accesorios</option>
+              </select>
+            </div>
+            <button id="btnExport" class="btn secondary">Exportar CSV</button>
+          </div>
+
+          <div class="table-stats" id="tableStats">
+            <!-- Se llenará dinámicamente -->
+          </div>
+
+          <div class="table-container">
+            <table id="simulationTable">
+              <thead>
+                <tr>
+                  <th data-column="dia" onclick="sortTable('dia')">Día</th>
+                  <th
+                    data-column="nombreTipo"
+                    onclick="sortTable('nombreTipo')"
+                  >
+                    Tipo
+                  </th>
+                  <th data-column="demanda" onclick="sortTable('demanda')">
+                    Demanda
+                  </th>
+                  <th
+                    data-column="ia_inicial"
+                    onclick="sortTable('ia_inicial')"
+                  >
+                    Inv. Inicial
+                  </th>
+                  <th data-column="recepcion" onclick="sortTable('recepcion')">
+                    Recibido
+                  </th>
+                  <th data-column="atendido" onclick="sortTable('atendido')">
+                    Atendido
+                  </th>
+                  <th
+                    data-column="insatisfecho"
+                    onclick="sortTable('insatisfecho')"
+                  >
+                    Faltante
+                  </th>
+                  <th data-column="ia_final" onclick="sortTable('ia_final')">
+                    Inv. Final
+                  </th>
+                  <th data-column="pp_final" onclick="sortTable('pp_final')">
+                    Pedido Pend.
+                  </th>
+                  <th data-column="tre_final" onclick="sortTable('tre_final')">
+                    Días Rest.
+                  </th>
+                  <th
+                    data-column="np_acumulado"
+                    onclick="sortTable('np_acumulado')"
+                  >
+                    Pedidos Acum.
+                  </th>
+                  <th
+                    data-column="dq_acumulado"
+                    onclick="sortTable('dq_acumulado')"
+                  >
+                    Días Quiebre
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="tableBody">
+                <!-- Se llenará dinámicamente -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
     </div>
 
     <script src="app.js"></script>
-</body>
+  </body>
 </html>
