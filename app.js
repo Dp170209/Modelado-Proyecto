@@ -215,18 +215,17 @@ function simulate(params) {
       }
     }
 
-    // 3) Inventario al final del día (antes de decidir reorden)
     const endStockByCat = {};
     for (const cat of CATEGORIES) {
       endStockByCat[cat] = sumCategoryStock(catMap.get(cat));
     }
-
-    // 4) Decisión de reorden por categoría (evaluando inventario total fin de día)
+    
+    // 5) AHORA SÍ evaluar reorden (con stock actualizado)
     const ordersByCat = {};
     for (const cat of CATEGORIES) ordersByCat[cat] = "—";
 
     for (const cat of CATEGORIES) {
-      const currentTotal = endStockByCat[cat];
+      const currentTotal = endStockByCat[cat];  // Stock después de todo
       const reorderPoint = params.reorderPointByCategory[cat];
       const st = orderState[cat];
 

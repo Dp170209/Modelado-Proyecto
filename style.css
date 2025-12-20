@@ -412,9 +412,8 @@ input[type="number"]::placeholder {
 }
 
 .chart-container canvas {
-  max-height: 300px;
+  max-height: 400px;  
 }
-
 /* Tabla moderna */
 .table-container {
   overflow-x: auto;
